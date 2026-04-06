@@ -1,4 +1,4 @@
-﻿
+﻿using static System.Formats.Asn1.AsnWriter;
 
 namespace Assignment03AdvancedC_
 {
@@ -48,6 +48,45 @@ namespace Assignment03AdvancedC_
             //foreach (var gradeStr in gradeStrings)
             //{
             //Console.WriteLine(gradeStr);
+            //}
+            #endregion
+
+            #region Exercise 2: Leaderboard
+            //// Create a Dictionary for a Leaderboard
+            //SortedDictionary<int, string> LeaderBoard = new SortedDictionary<int, string>();
+
+            //// Add Entries to the Leaderboard
+            //LeaderBoard.Add(500, "Ahmed");
+            //LeaderBoard.Add(200, "Sara");
+            //LeaderBoard.Add(800, "Ali");
+            //LeaderBoard.Add(350, "Mona");
+           //// LeaderBoard.Add(999, "Mohamed");
+
+
+            //// Print the Leaderboard
+            //Console.WriteLine("Leaderboard: ");
+            //foreach (var item in LeaderBoard)
+            //{
+                //Console.WriteLine($"Score: {item.Key}, Player: {item.Value}");
+            //}
+
+            //// Access the first key and first value 
+            //Console.WriteLine($"\nFirst Score: {LeaderBoard.Keys.First()}, First Player: {LeaderBoard.Values.First()}");
+
+            //// Check if score 500 exists
+            //var score500Exists = LeaderBoard.ContainsKey(500);
+            //Console.WriteLine($"\nScore 500 Exists: {score500Exists}");
+
+            //// Safely get the player with score 999
+            //LeaderBoard.TryGetValue(999, out string player);
+            //Console.WriteLine($"\nPlayer with Score 999: {player?? "Not Found"}");
+
+            //// Remove the player with score 200 and print the updated list
+            //LeaderBoard.Remove(200);
+            //Console.WriteLine("\nUpdated Leaderboard after Removing Score 200: ");
+            //foreach (var item in LeaderBoard)
+            //{
+                //Console.WriteLine($"Score: {item.Key}, Player: {item.Value}");
             //}
             #endregion
         }
