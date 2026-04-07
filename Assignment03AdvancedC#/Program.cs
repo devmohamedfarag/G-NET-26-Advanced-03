@@ -220,6 +220,45 @@
             //Console.WriteLine($"Returned Value: {result ?? "null"}");
             #endregion
 
+            #region Exercise 6: Browser History (Undo)
+            //// Create a Stack<string> for browser history
+            //Stack<string> BrowserHistory = new Stack<string>();
+
+            //// Push 5 URLs: "google.com", "github.com", "stackoverflow.com", "youtube.com", "claude.ai"
+            //BrowserHistory.Push("google.com");
+            //BrowserHistory.Push("github.com");
+            //BrowserHistory.Push("stackoverflow.com");
+            //BrowserHistory.Push("youtube.com");
+            //BrowserHistory.Push("claude.ai");
+
+            //// Use Peek to see the current page (top of stack)
+            //Console.WriteLine($"Current Page (Peek): {BrowserHistory.Peek()}");
+
+            //// Press "back" 3 times using Pop — print each page you leave
+            //Console.WriteLine("\nPressing Back: ");
+            //for (int i = 0; i < 3; i++)
+            //{
+                //string leftPage = BrowserHistory.Pop();
+                //Console.WriteLine($"Left Page: {leftPage}");
+            //}
+
+            //// Print the current page after going back.
+            //Console.WriteLine($"\nCurrent Page after going back: {BrowserHistory.Peek()}");
+
+
+            //// Try TryPop on an empty stack — what happens?
+            //Console.WriteLine("\nEmptying Stack...");
+            //while (BrowserHistory.Count > 0)
+            //{
+                //BrowserHistory.Pop();
+            //}
+
+            //bool success = BrowserHistory.TryPop(out string result);
+
+            //Console.WriteLine("\nTrying TryPop on empty stack:");
+            //Console.WriteLine($"Success? {success}");
+            //Console.WriteLine($"Returned Value: {result ?? "null"}");
+            #endregion
         }
 
         public static void PrintList(List<int> list)
@@ -230,7 +269,6 @@
             }
             Console.WriteLine();
         }
-
         static void PrintSet(HashSet<int> set)
         {
             foreach (var item in set)
