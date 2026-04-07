@@ -60,14 +60,14 @@ namespace Assignment03AdvancedC_
             //LeaderBoard.Add(200, "Sara");
             //LeaderBoard.Add(800, "Ali");
             //LeaderBoard.Add(350, "Mona");
-           //// LeaderBoard.Add(999, "Mohamed");
+            //// LeaderBoard.Add(999, "Mohamed");
 
 
             //// Print the Leaderboard
             //Console.WriteLine("Leaderboard: ");
             //foreach (var item in LeaderBoard)
             //{
-                //Console.WriteLine($"Score: {item.Key}, Player: {item.Value}");
+            //Console.WriteLine($"Score: {item.Key}, Player: {item.Value}");
             //}
 
             //// Access the first key and first value 
@@ -86,8 +86,54 @@ namespace Assignment03AdvancedC_
             //Console.WriteLine("\nUpdated Leaderboard after Removing Score 200: ");
             //foreach (var item in LeaderBoard)
             //{
-                //Console.WriteLine($"Score: {item.Key}, Player: {item.Value}");
+            //Console.WriteLine($"Score: {item.Key}, Player: {item.Value}");
             //}
+            #endregion
+
+            #region Exercise 3: Phone Book
+
+            // Create a Collection  with 4 contacts
+            Dictionary<string, string> PhoneBook = new Dictionary<string, string>() 
+            {
+                {"Ahmed", "123-456-7890"},
+                {"Sara", "987-654-3210"},
+                {"Ali", "555-555-5555"},
+                {"Mona", "111-222-3333"},
+                // {"Yasmine", "1234-2232-4567" }
+            };
+
+            // Add a new contact using [] syntax
+            PhoneBook["Mohamed"] = "999-888-7777";
+
+            // Try adding a duplicate using .Add() — catch the exception and print the error
+            try
+            {
+                PhoneBook.Add("Ahmed", "000-000-0000");
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine($"\nError Adding Duplicate Contact: {ex.Message}");
+            }
+
+            // Try adding a duplicate using .TryAdd() — print whether it succeeded
+            var added = PhoneBook.TryAdd("Ali", "01200001111");
+            Console.WriteLine($"\nTrying to add duplicate 'Ali' using TryAdd: Success? {added}");
+
+            // Search for a contact that doesn’t exist
+            Console.WriteLine(PhoneBook.ContainsKey("Yasmine") 
+                ? $"\nYasmine's number: {PhoneBook["Yasmine"]}"
+                : "\nYasmine not found in phone book.");
+
+            // Get a contact with a fallback of "Not Found"
+            PhoneBook.TryGetValue("Yasmine", out string Number);
+            Console.WriteLine($"Yasmine's number (with fallback): {Number ?? "Not Found"}");
+
+            // Print all Keys on one line, then all Values on another line
+            Console.WriteLine("\nPhone Book Names: ");
+            Console.WriteLine(string.Join(", ", PhoneBook.Keys));
+            
+            Console.WriteLine("\nAll Phone Numbers: ");
+            Console.WriteLine(string.Join(", ", PhoneBook.Values));
             #endregion
         }
 
