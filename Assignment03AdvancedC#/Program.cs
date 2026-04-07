@@ -1,6 +1,4 @@
-﻿using static System.Formats.Asn1.AsnWriter;
-
-namespace Assignment03AdvancedC_
+﻿namespace Assignment03AdvancedC_
 {
     class Program
     {
@@ -92,48 +90,98 @@ namespace Assignment03AdvancedC_
 
             #region Exercise 3: Phone Book
 
-            // Create a Collection  with 4 contacts
-            Dictionary<string, string> PhoneBook = new Dictionary<string, string>() 
-            {
-                {"Ahmed", "123-456-7890"},
-                {"Sara", "987-654-3210"},
-                {"Ali", "555-555-5555"},
-                {"Mona", "111-222-3333"},
-                // {"Yasmine", "1234-2232-4567" }
-            };
+            //// Create a Collection  with 4 contacts
+            //Dictionary<string, string> PhoneBook = new Dictionary<string, string>() 
+            //{
+                //{"Ahmed", "123-456-7890"},
+                //{"Sara", "987-654-3210"},
+                //{"Ali", "555-555-5555"},
+                //{"Mona", "111-222-3333"},
+                //// {"Yasmine", "1234-2232-4567" }
+            //};
 
-            // Add a new contact using [] syntax
-            PhoneBook["Mohamed"] = "999-888-7777";
+            //// Add a new contact using [] syntax
+            //PhoneBook["Mohamed"] = "999-888-7777";
 
-            // Try adding a duplicate using .Add() — catch the exception and print the error
-            try
-            {
-                PhoneBook.Add("Ahmed", "000-000-0000");
-            }
-            catch (ArgumentException ex)
-            {
-                Console.WriteLine($"\nError Adding Duplicate Contact: {ex.Message}");
-            }
+            //// Try adding a duplicate using .Add() — catch the exception and print the error
+            //try
+            //{
+                //PhoneBook.Add("Ahmed", "000-000-0000");
+            //}
+            //catch (ArgumentException ex)
+            //{
+                //Console.WriteLine($"\nError Adding Duplicate Contact: {ex.Message}");
+            //}
 
-            // Try adding a duplicate using .TryAdd() — print whether it succeeded
-            var added = PhoneBook.TryAdd("Ali", "01200001111");
-            Console.WriteLine($"\nTrying to add duplicate 'Ali' using TryAdd: Success? {added}");
+            //// Try adding a duplicate using .TryAdd() — print whether it succeeded
+            //var added = PhoneBook.TryAdd("Ali", "01200001111");
+            //Console.WriteLine($"\nTrying to add duplicate 'Ali' using TryAdd: Success? {added}");
 
-            // Search for a contact that doesn’t exist
-            Console.WriteLine(PhoneBook.ContainsKey("Yasmine") 
-                ? $"\nYasmine's number: {PhoneBook["Yasmine"]}"
-                : "\nYasmine not found in phone book.");
+            //// Search for a contact that doesn’t exist
+            //Console.WriteLine(PhoneBook.ContainsKey("Yasmine") 
+                //? $"\nYasmine's number: {PhoneBook["Yasmine"]}"
+                //: "\nYasmine not found in phone book.");
 
-            // Get a contact with a fallback of "Not Found"
-            PhoneBook.TryGetValue("Yasmine", out string Number);
-            Console.WriteLine($"Yasmine's number (with fallback): {Number ?? "Not Found"}");
+            //// Get a contact with a fallback of "Not Found"
+            //PhoneBook.TryGetValue("Yasmine", out string Number);
+            //Console.WriteLine($"Yasmine's number (with fallback): {Number ?? "Not Found"}");
 
-            // Print all Keys on one line, then all Values on another line
-            Console.WriteLine("\nPhone Book Names: ");
-            Console.WriteLine(string.Join(", ", PhoneBook.Keys));
+            //// Print all Keys on one line, then all Values on another line
+            //Console.WriteLine("\nPhone Book Names: ");
+            //Console.WriteLine(string.Join(", ", PhoneBook.Keys));
             
-            Console.WriteLine("\nAll Phone Numbers: ");
-            Console.WriteLine(string.Join(", ", PhoneBook.Values));
+            //Console.WriteLine("\nAll Phone Numbers: ");
+            //Console.WriteLine(string.Join(", ", PhoneBook.Values));
+            #endregion
+
+            #region Exercise 4: Unique Email Validator
+
+            //// Create a HashSet<string> with a case-insensitive comparer: new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            //HashSet<string> Emails = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            //// Add these emails: "ahmed@test.com", "AHMED@test.com", "sara@test.com", "Sara@Test.Com"
+            //Emails.Add("ahmed@test.com");
+            //Emails.Add("AHMED@test.com");
+            //Emails.Add("sara@test.com");
+            //Emails.Add("Sara@Test.Com");
+
+            //// Print Count — how many are actually stored? Explain why.
+            //Console.WriteLine($"Stored emails Count: {Emails.Count}");
+            //Console.WriteLine("\nStored Emails: ");
+            //foreach (var email in Emails)
+            //{
+                //Console.WriteLine(email);
+            //}
+            //// Explanation: The HashSet is created with a case-insensitive comparer.
+
+
+            //// Create two sets: Set A = {1,2,3,4,5} and Set B = {4,5,6,7,8}
+            //HashSet<int> SetA = new HashSet<int>() { 1, 2, 3, 4, 5 };
+            //HashSet<int> SetB = new HashSet<int>() { 4, 5, 6, 7, 8 };
+
+            //// Print the result of: UnionWith, IntersectWith, ExceptWith
+            //// Union
+            //HashSet<int> UnionSet = new HashSet<int>(SetA);
+            //UnionSet.UnionWith(SetB);
+            //Console.WriteLine("\nUnion of Set A and Set B: ");
+            //PrintSet(UnionSet);
+
+            //// Intersection
+            //HashSet<int> IntersectSet = new HashSet<int>(SetA);
+            //IntersectSet.IntersectWith(SetB);
+            //Console.WriteLine("\nIntersection of Set A and Set B: ");
+            //PrintSet(IntersectSet);
+
+            //// Except
+            //HashSet<int> ExceptSet = new HashSet<int>(SetA);
+            //ExceptSet.ExceptWith(SetB);
+            //Console.WriteLine("\nExcept of Set A and Set B (A - B): ");
+            //PrintSet(ExceptSet);
+
+            //// Use IsSubsetOf to check if {1,2} is a subset of Set A
+            //HashSet<int> Subset = new HashSet<int>() { 1, 2 };
+            //bool isSubset = Subset.IsSubsetOf(SetA);
+            //Console.WriteLine($"\nIs {{1,2}} a subset of Set A? {isSubset}");
             #endregion
         }
 
@@ -143,6 +191,13 @@ namespace Assignment03AdvancedC_
             {
                 Console.Write(grade + " ");
             }
+            Console.WriteLine();
+        }
+
+        static void PrintSet(HashSet<int> set)
+        {
+            foreach (var item in set)
+                Console.Write(item + " ");
             Console.WriteLine();
         }
     }
