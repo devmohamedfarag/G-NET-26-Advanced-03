@@ -93,11 +93,11 @@
             //// Create a Collection  with 4 contacts
             //Dictionary<string, string> PhoneBook = new Dictionary<string, string>() 
             //{
-                //{"Ahmed", "123-456-7890"},
-                //{"Sara", "987-654-3210"},
-                //{"Ali", "555-555-5555"},
-                //{"Mona", "111-222-3333"},
-                //// {"Yasmine", "1234-2232-4567" }
+            //{"Ahmed", "123-456-7890"},
+            //{"Sara", "987-654-3210"},
+            //{"Ali", "555-555-5555"},
+            //{"Mona", "111-222-3333"},
+            //// {"Yasmine", "1234-2232-4567" }
             //};
 
             //// Add a new contact using [] syntax
@@ -106,11 +106,11 @@
             //// Try adding a duplicate using .Add() — catch the exception and print the error
             //try
             //{
-                //PhoneBook.Add("Ahmed", "000-000-0000");
+            //PhoneBook.Add("Ahmed", "000-000-0000");
             //}
             //catch (ArgumentException ex)
             //{
-                //Console.WriteLine($"\nError Adding Duplicate Contact: {ex.Message}");
+            //Console.WriteLine($"\nError Adding Duplicate Contact: {ex.Message}");
             //}
 
             //// Try adding a duplicate using .TryAdd() — print whether it succeeded
@@ -119,8 +119,8 @@
 
             //// Search for a contact that doesn’t exist
             //Console.WriteLine(PhoneBook.ContainsKey("Yasmine") 
-                //? $"\nYasmine's number: {PhoneBook["Yasmine"]}"
-                //: "\nYasmine not found in phone book.");
+            //? $"\nYasmine's number: {PhoneBook["Yasmine"]}"
+            //: "\nYasmine not found in phone book.");
 
             //// Get a contact with a fallback of "Not Found"
             //PhoneBook.TryGetValue("Yasmine", out string Number);
@@ -129,7 +129,7 @@
             //// Print all Keys on one line, then all Values on another line
             //Console.WriteLine("\nPhone Book Names: ");
             //Console.WriteLine(string.Join(", ", PhoneBook.Keys));
-            
+
             //Console.WriteLine("\nAll Phone Numbers: ");
             //Console.WriteLine(string.Join(", ", PhoneBook.Values));
             #endregion
@@ -150,7 +150,7 @@
             //Console.WriteLine("\nStored Emails: ");
             //foreach (var email in Emails)
             //{
-                //Console.WriteLine(email);
+            //Console.WriteLine(email);
             //}
             //// Explanation: The HashSet is created with a case-insensitive comparer.
 
@@ -183,6 +183,43 @@
             //bool isSubset = Subset.IsSubsetOf(SetA);
             //Console.WriteLine($"\nIs {{1,2}} a subset of Set A? {isSubset}");
             #endregion
+
+            #region Exercise 5: Print Queue Simulator
+            //// Create a Queue<string> and enqueue 5 documents: "Report.pdf", "Invoice.pdf", "Letter.docx", "Resume.pdf", "Photo.jpg"
+            //Queue<string> PrintQueue = new Queue<string>();
+            //PrintQueue.Enqueue("Report.pdf");
+            //PrintQueue.Enqueue("Invoice.pdf");
+            //PrintQueue.Enqueue("Letter.docx");
+            //PrintQueue.Enqueue("Resume.pdf");
+            //PrintQueue.Enqueue("Photo.jpg");
+
+            //// Print the queue contents and Count
+            //Console.WriteLine("Print Queue: ");
+            //foreach (var doc in PrintQueue)
+            //{
+            //Console.WriteLine(doc);
+            //}
+            //Console.WriteLine($"\nQueue Count: {PrintQueue.Count}");
+
+            //// Use Peek to see which document will print next (without removing)
+            //Console.WriteLine($"\nNext Document to Print (Peek): {PrintQueue.Peek()}");
+
+            //// Process the queue: Dequeue each document and print "Printing: [name]"
+            //Console.WriteLine("\nProcessing Queue: ");
+            //while (PrintQueue.Count > 0)
+            //{
+            //string docToPrint = PrintQueue.Dequeue();
+            //Console.WriteLine($"Printing: {docToPrint}");
+            //}
+
+            //// Try TryDequeue on the now-empty queue — what happens?
+            //bool success = PrintQueue.TryDequeue(out string result);
+
+            //Console.WriteLine("\nTrying TryDequeue on empty queue:");
+            //Console.WriteLine($"Success? {success}");
+            //Console.WriteLine($"Returned Value: {result ?? "null"}");
+            #endregion
+
         }
 
         public static void PrintList(List<int> list)
